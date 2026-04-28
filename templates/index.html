@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>VoiceCraft — AI Voice Cloning</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg: #080b10;
+      --surface: #0f1419;
+      --surface2: #161d27;
+      --border: #1e2a38;
+      --accent: #00e5ff;
+      --accent2: #7c3aed;
+      --text: #e8f0fe;
+      --muted: #5a7090;
+      --danger: #ff4444;
+      --success: #00e676;
+      --glow: 0 0 30px rgba(0,229,255,0.15);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Mono', monospace;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px 20px 80px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Ambient background */
+    body::before {
+      content: '';
+      position: fixed;
+      top: -30%;
+      left: -10%;
+      width: 60%;
+      height: 60%;
+      background: radial-gradient(ellipse, rgba(124,58,237,0.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    body::after {
+      content: '';
+      position: fixed;
+      bottom: -20%;
+      right: -10%;
+      width: 50%;
+      height: 50%;
+      background: radial-gradient(ellipse, rgba(0,229,255,0.06) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    /* Header */
+    header {
+      text-align: center;
+      margin-bottom: 52px;
+      animation: fadeDown 0.7s ease both;
+    }
+
+    .logo-line {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .logo-icon {
+      width: 40px; height: 40px;
+      background: linear-gradient(135deg, var(--accent2), var(--accent));
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px;
+    }
+
+    h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 800;
+      letter-spacing: -1px;
+      background: linear-gradient(135deg, #fff 30%, var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .tagline {
+      color: var(--muted);
+      font-size: 0.85rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    /* Card */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 36px;
+      width: 100%;
+      max-width: 620px;
+      animation: fadeUp 0.6s ease both;
+    }
+
+    .section-label {
+      font-family: 'Syne', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 16px;
+    }
+
+    /* Voice Source Tabs */
+    .tabs {
+      display: flex;
+      gap: 8px;
+      background: var(--surface2);
+      border-radius: 12px;
+      padding: 5px;
+      margin-bottom: 24px;
+    }
+
+    .tab-btn {
+      flex: 1;
+      padding: 10px;
+      border: none;
+      border-radius: 9px;
+      background: transparent;
+      color: var(--muted);
+      font-family: 'DM Mono', monospace;
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex; align-items: center; justify-content: center; gap: 7px;
+    }
+
+    .tab-btn.active {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: 0 1px 8px rgba(0,0,0,0.4);
+    }
+
+    /* Upload Zone */
+    #uploadZone {
+      border: 2px dashed var(--border);
+      border-radius: 14px;
+      padding: 36px 24px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.25s;
+      position: relative;
+    }
+
+    #uploadZone:hover, #uploadZone.drag-over {
+      border-color: var(--accent);
+      background: rgba(0,229,255,0.03);
+    }
+
+    #uploadZone input[type="file"] {
+      position: absolute; inset: 0;
+      opacity: 0; cursor: pointer; width: 100%; height: 100%;
+    }
+
+    .upload-icon { font-size: 2.5rem; margin-bottom: 10px; }
+
+    .upload-text {
+      font-family: 'Syne', sans-serif;
+      font-weight: 600;
+      font-size: 1rem;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .upload-sub { color: var(--muted); font-size: 0.78rem; }
+
+    #uploadedName {
+      margin-top: 12px;
+      color: var(--accent);
+      font-size: 0.8rem;
+      display: none;
+    }
+
+    /* Recorder Panel */
+    #recorderPanel { display: none; }
+
+    .rec-status {
+      text-align: center;
+      padding: 28px 20px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: var(--surface2);
+    }
+
+    .rec-timer {
+      font-family: 'Syne', sans-serif;
+      font-size: 2.8rem;
+      font-weight: 800;
+      color: var(--text);
+      margin: 12px 0;
+      letter-spacing: 4px;
+    }
+
+    .rec-hint { color: var(--muted); font-size: 0.78rem; }
+
+    /* Waveform */
+    .waveform {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      height: 40px;
+      margin: 14px 0;
+    }
+
+    .waveform span {
+      width: 3px;
+      border-radius: 2px;
+      background: var(--accent);
+      height: 8px;
+      transition: height 0.1s;
+    }
+
+    .waveform.active span {
+      animation: wave 0.8s ease-in-out infinite;
+    }
+
+    .waveform span:nth-child(2) { animation-delay: 0.1s; }
+    .waveform span:nth-child(3) { animation-delay: 0.2s; }
+    .waveform span:nth-child(4) { animation-delay: 0.15s; }
+    .waveform span:nth-child(5) { animation-delay: 0.05s; }
+    .waveform span:nth-child(6) { animation-delay: 0.25s; }
+    .waveform span:nth-child(7) { animation-delay: 0.1s; }
+    .waveform span:nth-child(8) { animation-delay: 0.3s; }
+    .waveform span:nth-child(9) { animation-delay: 0.18s; }
+    .waveform span:nth-child(10) { animation-delay: 0.08s; }
+
+    @keyframes wave {
+      0%, 100% { height: 6px; }
+      50% { height: 32px; }
+    }
+
+    .rec-btn-row {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      margin-top: 16px;
+    }
+
+    .btn {
+      padding: 12px 24px;
+      border-radius: 10px;
+      border: none;
+      font-family: 'Syne', sans-serif;
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex; align-items: center; gap: 8px;
+      letter-spacing: 0.5px;
+    }
+
+    .btn-rec {
+      background: rgba(255,68,68,0.15);
+      color: var(--danger);
+      border: 1px solid rgba(255,68,68,0.3);
+    }
+
+    .btn-rec:hover { background: rgba(255,68,68,0.25); }
+    .btn-rec:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    .btn-stop {
+      background: rgba(255,68,68,0.9);
+      color: #fff;
+      border: none;
+    }
+
+    .btn-stop:hover { background: var(--danger); }
+    .btn-stop:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    .btn-play {
+      background: rgba(0,230,118,0.12);
+      color: var(--success);
+      border: 1px solid rgba(0,230,118,0.25);
+    }
+
+    .btn-play:hover { background: rgba(0,230,118,0.22); }
+    .btn-play:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    /* Divider */
+    .divider { border: none; border-top: 1px solid var(--border); margin: 28px 0; }
+
+    /* Textarea */
+    .text-area-wrap { position: relative; }
+
+    textarea {
+      width: 100%;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      color: var(--text);
+      font-family: 'DM Mono', monospace;
+      font-size: 0.88rem;
+      line-height: 1.7;
+      padding: 16px;
+      resize: vertical;
+      min-height: 100px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    textarea:focus { border-color: var(--accent); }
+    textarea::placeholder { color: var(--muted); }
+
+    .char-count {
+      position: absolute;
+      bottom: 10px; right: 14px;
+      font-size: 0.7rem;
+      color: var(--muted);
+    }
+
+    /* Generate Button */
+    .btn-generate {
+      width: 100%;
+      margin-top: 20px;
+      padding: 16px;
+      background: linear-gradient(135deg, var(--accent2), #2563eb);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      transition: all 0.25s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-generate::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(255,255,255,0.08);
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+
+    .btn-generate:hover::after { opacity: 1; }
+    .btn-generate:hover { transform: translateY(-1px); box-shadow: 0 8px 30px rgba(124,58,237,0.4); }
+    .btn-generate:disabled { opacity: 0.5; cursor: not-allowed; transform: none; box-shadow: none; }
+
+    /* Status */
+    #status {
+      margin-top: 20px;
+      padding: 14px 18px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      display: none;
+      animation: fadeUp 0.3s ease;
+    }
+
+    #status.loading {
+      background: rgba(0,229,255,0.07);
+      border: 1px solid rgba(0,229,255,0.2);
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    #status.error {
+      background: rgba(255,68,68,0.08);
+      border: 1px solid rgba(255,68,68,0.25);
+      color: var(--danger);
+      display: block;
+    }
+
+    #status.success {
+      background: rgba(0,230,118,0.07);
+      border: 1px solid rgba(0,230,118,0.2);
+      color: var(--success);
+      display: block;
+    }
+
+    /* Spinner */
+    .spinner {
+      width: 16px; height: 16px;
+      border: 2px solid rgba(0,229,255,0.2);
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      flex-shrink: 0;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* Output */
+    #outputSection {
+      margin-top: 28px;
+      display: none;
+      animation: fadeUp 0.5s ease;
+    }
+
+    .output-card {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+    }
+
+    .output-label {
+      font-family: 'Syne', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--success);
+      margin-bottom: 14px;
+      display: flex; align-items: center; gap: 8px;
+    }
+
+    audio {
+      width: 100%;
+      border-radius: 8px;
+      margin-bottom: 14px;
+    }
+
+    .download-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 20px;
+      background: rgba(0,230,118,0.1);
+      border: 1px solid rgba(0,230,118,0.25);
+      border-radius: 8px;
+      color: var(--success);
+      font-family: 'Syne', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+
+    .download-btn:hover { background: rgba(0,230,118,0.18); }
+
+    /* Animations */
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Recorded preview */
+    #recordedPreview {
+      margin-top: 14px;
+      display: none;
+    }
+
+    #recordedPreview audio { width: 100%; border-radius: 8px; }
+    #recordedPreview p { color: var(--muted); font-size: 0.78rem; margin-bottom: 8px; }
+
+    .dot-pulse {
+      display: inline-block; width: 8px; height: 8px;
+      border-radius: 50%; background: var(--danger);
+      animation: pulse 1.2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(0.7); }
+    }
+
+    footer {
+      margin-top: 48px;
+      color: var(--muted);
+      font-size: 0.75rem;
+      text-align: center;
+      opacity: 0.6;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo-line">
+      <div class="logo-icon">🎙</div>
+      <h1>VoiceCraft</h1>
+    </div>
+    <p class="tagline">AI-powered voice cloning · Powered by Cartesia</p>
+  </header>
+
+  <div class="card">
+
+    <!-- STEP 1: Voice Source -->
+    <div class="section-label">01 — Voice Sample</div>
+
+    <div class="tabs">
+      <button class="tab-btn active" id="tabUpload" onclick="switchTab('upload')">
+        ⬆ Upload File
+      </button>
+      <button class="tab-btn" id="tabRecord" onclick="switchTab('record')">
+        🔴 Record Live
+      </button>
+    </div>
+
+    <!-- Upload Panel -->
+    <div id="uploadPanel">
+      <div id="uploadZone">
+        <input type="file" id="audioFile" accept=".wav,.mp3,.webm,.ogg"
+               onchange="handleFileSelect(this)"/>
+        <div class="upload-icon">🎵</div>
+        <div class="upload-text">Drop your audio file here</div>
+        <div class="upload-sub">Supports .wav · .mp3 — Speak clearly for best results</div>
+        <div id="uploadedName"></div>
+      </div>
+    </div>
+
+    <!-- Record Panel -->
+    <div id="recorderPanel">
+      <div class="rec-status">
+        <div id="recIndicator" style="font-size:0.78rem; color: var(--muted);">Ready to record</div>
+        <div class="rec-timer" id="recTimer">00:00</div>
+
+        <div class="waveform" id="waveform">
+          <span></span><span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span><span></span>
+        </div>
+
+        <div class="rec-hint">Speak naturally — at least 5 seconds recommended</div>
+
+        <div class="rec-btn-row">
+          <button class="btn btn-rec" id="btnStart" onclick="startRecording()">
+            <span class="dot-pulse"></span> Start
+          </button>
+          <button class="btn btn-stop" id="btnStop" onclick="stopRecording()" disabled>
+            ⏹ Stop
+          </button>
+          <button class="btn btn-play" id="btnPlayback" onclick="playRecorded()" disabled>
+            ▶ Preview
+          </button>
+        </div>
+      </div>
+
+      <div id="recordedPreview">
+        <p>Your recording:</p>
+        <audio id="recordedAudio" controls></audio>
+      </div>
+    </div>
+
+    <hr class="divider"/>
+
+    <!-- STEP 2: Text Input -->
+    <div class="section-label">02 — Text to Speak</div>
+
+    <div class="text-area-wrap">
+      <textarea id="textInput" placeholder="Type the text you want spoken in the cloned voice…"
+                maxlength="1000" oninput="updateCharCount()"></textarea>
+      <span class="char-count" id="charCount">0 / 1000</span>
+    </div>
+
+    <!-- Generate -->
+    <button class="btn-generate" id="generateBtn" onclick="cloneVoice()">
+      ✨ Generate Cloned Voice
+    </button>
+
+    <!-- Status -->
+    <div id="status"></div>
+
+    <!-- Output -->
+    <div id="outputSection">
+      <div class="output-card">
+        <div class="output-label">
+          ✅ Voice Generated
+        </div>
+        <audio id="outputPlayer" controls></audio>
+        <br/>
+        <a id="downloadLink" class="download-btn" download="cloned-voice.mp3">
+          ⬇ Download MP3
+        </a>
+      </div>
+    </div>
+
+  </div>
+
+  <footer>
+    VoiceCraft uses Cartesia Sonic — voice cloning is for personal, creative use only.
+  </footer>
+
+  <script>
+    // ── State ──────────────────────────────────────────────
+    let currentTab = 'upload';
+    let mediaRecorder = null;
+    let recordedChunks = [];
+    let recordedBlob = null;
+    let timerInterval = null;
+    let elapsedSeconds = 0;
+    let stream = null;
+
+    // ── Tabs ───────────────────────────────────────────────
+    function switchTab(tab) {
+      currentTab = tab;
+      document.getElementById('uploadPanel').style.display  = tab === 'upload' ? 'block' : 'none';
+      document.getElementById('recorderPanel').style.display = tab === 'record' ? 'block' : 'none';
+      document.getElementById('tabUpload').classList.toggle('active', tab === 'upload');
+      document.getElementById('tabRecord').classList.toggle('active', tab === 'record');
+    }
+
+    // ── Upload ─────────────────────────────────────────────
+    function handleFileSelect(input) {
+      const file = input.files[0];
+      if (file) {
+        const el = document.getElementById('uploadedName');
+        el.textContent = '✓ ' + file.name;
+        el.style.display = 'block';
+      }
+    }
+
+    // Drag-over styling
+    const zone = document.getElementById('uploadZone');
+    zone.addEventListener('dragover', e => { e.preventDefault(); zone.classList.add('drag-over'); });
+    zone.addEventListener('dragleave', () => zone.classList.remove('drag-over'));
+    zone.addEventListener('drop', e => {
+      e.preventDefault();
+      zone.classList.remove('drag-over');
+      const file = e.dataTransfer.files[0];
+      if (file) {
+        document.getElementById('audioFile').files = e.dataTransfer.files;
+        handleFileSelect(document.getElementById('audioFile'));
+      }
+    });
+
+    // ── Recorder ───────────────────────────────────────────
+    async function startRecording() {
+      try {
+        stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      } catch (err) {
+        showStatus('error', 'Microphone access denied. Please allow microphone in browser settings.');
+        return;
+      }
+
+      recordedChunks = [];
+      recordedBlob = null;
+
+      // Try webm first, fallback to ogg
+      const mimeType = MediaRecorder.isTypeSupported('audio/webm;codecs=opus')
+        ? 'audio/webm;codecs=opus'
+        : MediaRecorder.isTypeSupported('audio/ogg;codecs=opus')
+          ? 'audio/ogg;codecs=opus'
+          : 'audio/webm';
+
+      mediaRecorder = new MediaRecorder(stream, { mimeType });
+      mediaRecorder.ondataavailable = e => { if (e.data.size > 0) recordedChunks.push(e.data); };
+      mediaRecorder.onstop = finalizeRecording;
+      mediaRecorder.start(100);
+
+      // Timer
+      elapsedSeconds = 0;
+      updateTimerDisplay();
+      timerInterval = setInterval(() => { elapsedSeconds++; updateTimerDisplay(); }, 1000);
+
+      // Waveform animation
+      document.getElementById('waveform').classList.add('active');
+      document.getElementById('recIndicator').innerHTML = '<span class="dot-pulse"></span> Recording…';
+      document.getElementById('recIndicator').style.color = 'var(--danger)';
+
+      document.getElementById('btnStart').disabled = true;
+      document.getElementById('btnStop').disabled = false;
+      document.getElementById('btnPlayback').disabled = true;
+    }
+
+    function stopRecording() {
+      if (mediaRecorder && mediaRecorder.state !== 'inactive') mediaRecorder.stop();
+      if (stream) stream.getTracks().forEach(t => t.stop());
+      clearInterval(timerInterval);
+      document.getElementById('waveform').classList.remove('active');
+      document.getElementById('btnStop').disabled = true;
+    }
+
+    function finalizeRecording() {
+      recordedBlob = new Blob(recordedChunks, { type: mediaRecorder.mimeType });
+      const url = URL.createObjectURL(recordedBlob);
+      document.getElementById('recordedAudio').src = url;
+      document.getElementById('recordedPreview').style.display = 'block';
+      document.getElementById('btnPlayback').disabled = false;
+      document.getElementById('btnStart').disabled = false;
+      document.getElementById('recIndicator').textContent = '✓ Recording saved';
+      document.getElementById('recIndicator').style.color = 'var(--success)';
+    }
+
+    function playRecorded() {
+      document.getElementById('recordedAudio').play();
+    }
+
+    function updateTimerDisplay() {
+      const m = String(Math.floor(elapsedSeconds / 60)).padStart(2, '0');
+      const s = String(elapsedSeconds % 60).padStart(2, '0');
+      document.getElementById('recTimer').textContent = `${m}:${s}`;
+    }
+
+    // ── Char Count ─────────────────────────────────────────
+    function updateCharCount() {
+      const len = document.getElementById('textInput').value.length;
+      document.getElementById('charCount').textContent = `${len} / 1000`;
+    }
+
+    // ── Status Helpers ─────────────────────────────────────
+    function showStatus(type, message) {
+      const el = document.getElementById('status');
+      el.className = type;
+      if (type === 'loading') {
+        el.innerHTML = `<div class="spinner"></div><span>${message}</span>`;
+      } else {
+        el.textContent = message;
+      }
+    }
+
+    function hideStatus() {
+      document.getElementById('status').className = '';
+      document.getElementById('status').style.display = 'none';
+    }
+
+    // ── Main: Clone Voice ──────────────────────────────────
+    async function cloneVoice() {
+      const text = document.getElementById('textInput').value.trim();
+
+      if (!text) { showStatus('error', 'Please enter some text to speak.'); return; }
+      if (text.length < 3) { showStatus('error', 'Text is too short.'); return; }
+
+      let audioFile = null;
+
+      if (currentTab === 'upload') {
+        audioFile = document.getElementById('audioFile').files[0];
+        if (!audioFile) { showStatus('error', 'Please upload an audio file.'); return; }
+      } else {
+        if (!recordedBlob) { showStatus('error', 'Please record your voice first.'); return; }
+        const ext = recordedBlob.type.includes('ogg') ? 'ogg' : 'webm';
+        audioFile = new File([recordedBlob], `recording.${ext}`, { type: recordedBlob.type });
+      }
+
+      // Disable button, show loading
+      const btn = document.getElementById('generateBtn');
+      btn.disabled = true;
+      btn.textContent = 'Processing…';
+      document.getElementById('outputSection').style.display = 'none';
+      showStatus('loading', 'Cloning voice with Cartesia AI… this may take 10–30 seconds');
+
+      const formData = new FormData();
+      formData.append('file', audioFile);
+      formData.append('text', text);
+
+      try {
+        const res = await fetch('/clone-voice', {
+          method: 'POST',
+          body: formData
+        });
+
+        const data = await res.json();
+
+        if (data.audio_url) {
+          showStatus('success', '🎉 Voice cloned successfully!');
+          const player = document.getElementById('outputPlayer');
+          const dl = document.getElementById('downloadLink');
+          player.src = data.audio_url + '?t=' + Date.now();
+          dl.href = data.audio_url;
+          document.getElementById('outputSection').style.display = 'block';
+          player.play().catch(() => {});
+        } else {
+          showStatus('error', '❌ Error: ' + (data.error || 'Unknown error'));
+        }
+
+      } catch (err) {
+        showStatus('error', '❌ Network error — is the server running?');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '✨ Generate Cloned Voice';
+      }
+    }
+  </script>
+</body>
+</html>
