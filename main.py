@@ -12,7 +12,7 @@ OUTPUT_FOLDER = "output"
 os.makedirs(UPLOAD_FOLDER, exist_ok=True)
 os.makedirs(OUTPUT_FOLDER, exist_ok=True)
 
-CARTESIA_API_KEY = "sk_car_h7PooTKEy6LnNyfwRSYTEj"  # 🔐 Replace with your new API key
+CARTESIA_API_KEY = "PUT_HERE_YOUR_API-KEY"  # 🔐 Replace with your new API key
 
 # No Content-Type here — requests sets it automatically for multipart
 BASE_HEADERS = {
