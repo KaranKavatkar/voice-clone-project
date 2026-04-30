@@ -35,29 +35,23 @@
       overflow-x: hidden;
     }
 
-    /* Ambient background */
     body::before {
       content: '';
       position: fixed;
-      top: -30%;
-      left: -10%;
-      width: 60%;
-      height: 60%;
+      top: -30%; left: -10%;
+      width: 60%; height: 60%;
       background: radial-gradient(ellipse, rgba(124,58,237,0.08) 0%, transparent 70%);
       pointer-events: none;
     }
     body::after {
       content: '';
       position: fixed;
-      bottom: -20%;
-      right: -10%;
-      width: 50%;
-      height: 50%;
+      bottom: -20%; right: -10%;
+      width: 50%; height: 50%;
       background: radial-gradient(ellipse, rgba(0,229,255,0.06) 0%, transparent 70%);
       pointer-events: none;
     }
 
-    /* Header */
     header {
       text-align: center;
       margin-bottom: 52px;
@@ -98,7 +92,6 @@
       text-transform: uppercase;
     }
 
-    /* Card */
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -119,7 +112,6 @@
       margin-bottom: 16px;
     }
 
-    /* Voice Source Tabs */
     .tabs {
       display: flex;
       gap: 8px;
@@ -149,7 +141,6 @@
       box-shadow: 0 1px 8px rgba(0,0,0,0.4);
     }
 
-    /* Upload Zone */
     #uploadZone {
       border: 2px dashed var(--border);
       border-radius: 14px;
@@ -171,25 +162,11 @@
     }
 
     .upload-icon { font-size: 2.5rem; margin-bottom: 10px; }
-
-    .upload-text {
-      font-family: 'Syne', sans-serif;
-      font-weight: 600;
-      font-size: 1rem;
-      color: var(--text);
-      margin-bottom: 4px;
-    }
-
+    .upload-text { font-family: 'Syne', sans-serif; font-weight: 600; font-size: 1rem; color: var(--text); margin-bottom: 4px; }
     .upload-sub { color: var(--muted); font-size: 0.78rem; }
 
-    #uploadedName {
-      margin-top: 12px;
-      color: var(--accent);
-      font-size: 0.8rem;
-      display: none;
-    }
+    #uploadedName { margin-top: 12px; color: var(--accent); font-size: 0.8rem; display: none; }
 
-    /* Recorder Panel */
     #recorderPanel { display: none; }
 
     .rec-status {
@@ -211,28 +188,17 @@
 
     .rec-hint { color: var(--muted); font-size: 0.78rem; }
 
-    /* Waveform */
     .waveform {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 3px;
-      height: 40px;
-      margin: 14px 0;
+      display: flex; align-items: center; justify-content: center;
+      gap: 3px; height: 40px; margin: 14px 0;
     }
 
     .waveform span {
-      width: 3px;
-      border-radius: 2px;
-      background: var(--accent);
-      height: 8px;
-      transition: height 0.1s;
+      width: 3px; border-radius: 2px;
+      background: var(--accent); height: 8px; transition: height 0.1s;
     }
 
-    .waveform.active span {
-      animation: wave 0.8s ease-in-out infinite;
-    }
-
+    .waveform.active span { animation: wave 0.8s ease-in-out infinite; }
     .waveform span:nth-child(2) { animation-delay: 0.1s; }
     .waveform span:nth-child(3) { animation-delay: 0.2s; }
     .waveform span:nth-child(4) { animation-delay: 0.15s; }
@@ -248,151 +214,83 @@
       50% { height: 32px; }
     }
 
-    .rec-btn-row {
-      display: flex;
-      gap: 10px;
-      justify-content: center;
-      margin-top: 16px;
-    }
+    .rec-btn-row { display: flex; gap: 10px; justify-content: center; margin-top: 16px; }
 
     .btn {
       padding: 12px 24px;
-      border-radius: 10px;
-      border: none;
-      font-family: 'Syne', sans-serif;
-      font-weight: 600;
-      font-size: 0.85rem;
-      cursor: pointer;
-      transition: all 0.2s;
-      display: flex; align-items: center; gap: 8px;
-      letter-spacing: 0.5px;
+      border-radius: 10px; border: none;
+      font-family: 'Syne', sans-serif; font-weight: 600; font-size: 0.85rem;
+      cursor: pointer; transition: all 0.2s;
+      display: flex; align-items: center; gap: 8px; letter-spacing: 0.5px;
     }
 
-    .btn-rec {
-      background: rgba(255,68,68,0.15);
-      color: var(--danger);
-      border: 1px solid rgba(255,68,68,0.3);
-    }
-
+    .btn-rec { background: rgba(255,68,68,0.15); color: var(--danger); border: 1px solid rgba(255,68,68,0.3); }
     .btn-rec:hover { background: rgba(255,68,68,0.25); }
     .btn-rec:disabled { opacity: 0.4; cursor: not-allowed; }
-
-    .btn-stop {
-      background: rgba(255,68,68,0.9);
-      color: #fff;
-      border: none;
-    }
-
+    .btn-stop { background: rgba(255,68,68,0.9); color: #fff; border: none; }
     .btn-stop:hover { background: var(--danger); }
     .btn-stop:disabled { opacity: 0.4; cursor: not-allowed; }
-
-    .btn-play {
-      background: rgba(0,230,118,0.12);
-      color: var(--success);
-      border: 1px solid rgba(0,230,118,0.25);
-    }
-
+    .btn-play { background: rgba(0,230,118,0.12); color: var(--success); border: 1px solid rgba(0,230,118,0.25); }
     .btn-play:hover { background: rgba(0,230,118,0.22); }
     .btn-play:disabled { opacity: 0.4; cursor: not-allowed; }
 
-    /* Divider */
     .divider { border: none; border-top: 1px solid var(--border); margin: 28px 0; }
 
-    /* Textarea */
     .text-area-wrap { position: relative; }
 
     textarea {
       width: 100%;
-      background: var(--surface2);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      color: var(--text);
-      font-family: 'DM Mono', monospace;
-      font-size: 0.88rem;
-      line-height: 1.7;
-      padding: 16px;
-      resize: vertical;
-      min-height: 100px;
-      outline: none;
-      transition: border-color 0.2s;
+      background: var(--surface2); border: 1px solid var(--border);
+      border-radius: 12px; color: var(--text);
+      font-family: 'DM Mono', monospace; font-size: 0.88rem;
+      line-height: 1.7; padding: 16px; resize: vertical;
+      min-height: 100px; outline: none; transition: border-color 0.2s;
     }
 
     textarea:focus { border-color: var(--accent); }
     textarea::placeholder { color: var(--muted); }
 
-    .char-count {
-      position: absolute;
-      bottom: 10px; right: 14px;
-      font-size: 0.7rem;
-      color: var(--muted);
-    }
+    .char-count { position: absolute; bottom: 10px; right: 14px; font-size: 0.7rem; color: var(--muted); }
 
-    /* Generate Button */
     .btn-generate {
-      width: 100%;
-      margin-top: 20px;
-      padding: 16px;
+      width: 100%; margin-top: 20px; padding: 16px;
       background: linear-gradient(135deg, var(--accent2), #2563eb);
-      color: #fff;
-      border: none;
-      border-radius: 12px;
-      font-family: 'Syne', sans-serif;
-      font-weight: 700;
-      font-size: 1rem;
-      letter-spacing: 0.5px;
-      cursor: pointer;
-      transition: all 0.25s;
-      position: relative;
-      overflow: hidden;
+      color: #fff; border: none; border-radius: 12px;
+      font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1rem;
+      letter-spacing: 0.5px; cursor: pointer; transition: all 0.25s;
+      position: relative; overflow: hidden;
     }
 
     .btn-generate::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: rgba(255,255,255,0.08);
-      opacity: 0;
-      transition: opacity 0.2s;
+      content: ''; position: absolute; inset: 0;
+      background: rgba(255,255,255,0.08); opacity: 0; transition: opacity 0.2s;
     }
 
     .btn-generate:hover::after { opacity: 1; }
     .btn-generate:hover { transform: translateY(-1px); box-shadow: 0 8px 30px rgba(124,58,237,0.4); }
     .btn-generate:disabled { opacity: 0.5; cursor: not-allowed; transform: none; box-shadow: none; }
 
-    /* Status */
     #status {
-      margin-top: 20px;
-      padding: 14px 18px;
-      border-radius: 10px;
-      font-size: 0.82rem;
-      display: none;
-      animation: fadeUp 0.3s ease;
+      margin-top: 20px; padding: 14px 18px;
+      border-radius: 10px; font-size: 0.82rem;
+      display: none; animation: fadeUp 0.3s ease;
     }
 
     #status.loading {
-      background: rgba(0,229,255,0.07);
-      border: 1px solid rgba(0,229,255,0.2);
-      color: var(--accent);
-      display: flex;
-      align-items: center;
-      gap: 10px;
+      background: rgba(0,229,255,0.07); border: 1px solid rgba(0,229,255,0.2);
+      color: var(--accent); display: flex; align-items: center; gap: 10px;
     }
 
     #status.error {
-      background: rgba(255,68,68,0.08);
-      border: 1px solid rgba(255,68,68,0.25);
-      color: var(--danger);
-      display: block;
+      background: rgba(255,68,68,0.08); border: 1px solid rgba(255,68,68,0.25);
+      color: var(--danger); display: block;
     }
 
     #status.success {
-      background: rgba(0,230,118,0.07);
-      border: 1px solid rgba(0,230,118,0.2);
-      color: var(--success);
-      display: block;
+      background: rgba(0,230,118,0.07); border: 1px solid rgba(0,230,118,0.2);
+      color: var(--success); display: block;
     }
 
-    /* Spinner */
     .spinner {
       width: 16px; height: 16px;
       border: 2px solid rgba(0,229,255,0.2);
@@ -404,72 +302,88 @@
 
     @keyframes spin { to { transform: rotate(360deg); } }
 
-    /* Output */
-    #outputSection {
-      margin-top: 28px;
-      display: none;
-      animation: fadeUp 0.5s ease;
-    }
+    #outputSection { margin-top: 28px; display: none; animation: fadeUp 0.5s ease; }
 
     .output-card {
-      background: var(--surface2);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 22px;
+      background: var(--surface2); border: 1px solid var(--border);
+      border-radius: 14px; padding: 22px;
     }
 
     .output-label {
-      font-family: 'Syne', sans-serif;
-      font-size: 0.7rem;
-      font-weight: 600;
-      letter-spacing: 3px;
-      text-transform: uppercase;
-      color: var(--success);
-      margin-bottom: 14px;
+      font-family: 'Syne', sans-serif; font-size: 0.7rem; font-weight: 600;
+      letter-spacing: 3px; text-transform: uppercase;
+      color: var(--success); margin-bottom: 14px;
       display: flex; align-items: center; gap: 8px;
     }
 
-    audio {
-      width: 100%;
-      border-radius: 8px;
-      margin-bottom: 14px;
+    audio { width: 100%; border-radius: 8px; margin-bottom: 14px; }
+
+    /* ✅ Voice ID Box */
+    .voice-id-box {
+      margin-top: 16px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
     }
 
-    .download-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 10px 20px;
-      background: rgba(0,230,118,0.1);
-      border: 1px solid rgba(0,230,118,0.25);
-      border-radius: 8px;
-      color: var(--success);
+    .voice-id-label {
       font-family: 'Syne', sans-serif;
-      font-size: 0.82rem;
+      font-size: 0.65rem;
       font-weight: 600;
-      text-decoration: none;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .voice-id-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .voice-id-value {
+      flex: 1;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.82rem;
+      color: var(--text);
+      word-break: break-all;
+      background: var(--surface2);
+      padding: 8px 12px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+    }
+
+    .btn-copy {
+      padding: 8px 14px;
+      background: rgba(0,229,255,0.1);
+      border: 1px solid rgba(0,229,255,0.25);
+      border-radius: 7px;
+      color: var(--accent);
+      font-family: 'Syne', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
       transition: all 0.2s;
+      white-space: nowrap;
+    }
+
+    .btn-copy:hover { background: rgba(0,229,255,0.2); }
+    .btn-copy.copied { background: rgba(0,230,118,0.15); color: var(--success); border-color: rgba(0,230,118,0.3); }
+
+    .download-btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 10px 20px;
+      background: rgba(0,230,118,0.1); border: 1px solid rgba(0,230,118,0.25);
+      border-radius: 8px; color: var(--success);
+      font-family: 'Syne', sans-serif; font-size: 0.82rem; font-weight: 600;
+      text-decoration: none; transition: all 0.2s;
     }
 
     .download-btn:hover { background: rgba(0,230,118,0.18); }
 
-    /* Animations */
-    @keyframes fadeDown {
-      from { opacity: 0; transform: translateY(-20px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
-
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(16px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
-
-    /* Recorded preview */
-    #recordedPreview {
-      margin-top: 14px;
-      display: none;
-    }
-
+    #recordedPreview { margin-top: 14px; display: none; }
     #recordedPreview audio { width: 100%; border-radius: 8px; }
     #recordedPreview p { color: var(--muted); font-size: 0.78rem; margin-bottom: 8px; }
 
@@ -484,13 +398,17 @@
       50% { opacity: 0.5; transform: scale(0.7); }
     }
 
-    footer {
-      margin-top: 48px;
-      color: var(--muted);
-      font-size: 0.75rem;
-      text-align: center;
-      opacity: 0.6;
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-20px); }
+      to   { opacity: 1; transform: translateY(0); }
     }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    footer { margin-top: 48px; color: var(--muted); font-size: 0.75rem; text-align: center; opacity: 0.6; }
   </style>
 </head>
 <body>
@@ -505,23 +423,17 @@
 
   <div class="card">
 
-    <!-- STEP 1: Voice Source -->
     <div class="section-label">01 — Voice Sample</div>
 
     <div class="tabs">
-      <button class="tab-btn active" id="tabUpload" onclick="switchTab('upload')">
-        ⬆ Upload File
-      </button>
-      <button class="tab-btn" id="tabRecord" onclick="switchTab('record')">
-        🔴 Record Live
-      </button>
+      <button class="tab-btn active" id="tabUpload" onclick="switchTab('upload')">⬆ Upload File</button>
+      <button class="tab-btn" id="tabRecord" onclick="switchTab('record')">🔴 Record Live</button>
     </div>
 
     <!-- Upload Panel -->
     <div id="uploadPanel">
       <div id="uploadZone">
-        <input type="file" id="audioFile" accept=".wav,.mp3,.webm,.ogg"
-               onchange="handleFileSelect(this)"/>
+        <input type="file" id="audioFile" accept=".wav,.mp3,.webm,.ogg" onchange="handleFileSelect(this)"/>
         <div class="upload-icon">🎵</div>
         <div class="upload-text">Drop your audio file here</div>
         <div class="upload-sub">Supports .wav · .mp3 — Speak clearly for best results</div>
@@ -534,27 +446,17 @@
       <div class="rec-status">
         <div id="recIndicator" style="font-size:0.78rem; color: var(--muted);">Ready to record</div>
         <div class="rec-timer" id="recTimer">00:00</div>
-
         <div class="waveform" id="waveform">
           <span></span><span></span><span></span><span></span><span></span>
           <span></span><span></span><span></span><span></span><span></span>
         </div>
-
         <div class="rec-hint">Speak naturally — at least 5 seconds recommended</div>
-
         <div class="rec-btn-row">
-          <button class="btn btn-rec" id="btnStart" onclick="startRecording()">
-            <span class="dot-pulse"></span> Start
-          </button>
-          <button class="btn btn-stop" id="btnStop" onclick="stopRecording()" disabled>
-            ⏹ Stop
-          </button>
-          <button class="btn btn-play" id="btnPlayback" onclick="playRecorded()" disabled>
-            ▶ Preview
-          </button>
+          <button class="btn btn-rec" id="btnStart" onclick="startRecording()"><span class="dot-pulse"></span> Start</button>
+          <button class="btn btn-stop" id="btnStop" onclick="stopRecording()" disabled>⏹ Stop</button>
+          <button class="btn btn-play" id="btnPlayback" onclick="playRecorded()" disabled>▶ Preview</button>
         </div>
       </div>
-
       <div id="recordedPreview">
         <p>Your recording:</p>
         <audio id="recordedAudio" controls></audio>
@@ -563,45 +465,43 @@
 
     <hr class="divider"/>
 
-    <!-- STEP 2: Text Input -->
     <div class="section-label">02 — Text to Speak</div>
 
     <div class="text-area-wrap">
-      <textarea id="textInput" placeholder="Type the text you want spoken in the cloned voice…"
-                maxlength="1000" oninput="updateCharCount()"></textarea>
+      <textarea id="textInput" placeholder="Type the text you want spoken in the cloned voice…" maxlength="1000" oninput="updateCharCount()"></textarea>
       <span class="char-count" id="charCount">0 / 1000</span>
     </div>
 
-    <!-- Generate -->
-    <button class="btn-generate" id="generateBtn" onclick="cloneVoice()">
-      ✨ Generate Cloned Voice
-    </button>
+    <button class="btn-generate" id="generateBtn" onclick="cloneVoice()">✨ Generate Cloned Voice</button>
 
-    <!-- Status -->
     <div id="status"></div>
 
-    <!-- Output -->
+    <!-- Output Section -->
     <div id="outputSection">
       <div class="output-card">
-        <div class="output-label">
-          ✅ Voice Generated
-        </div>
+        <div class="output-label">✅ Voice Generated</div>
+
         <audio id="outputPlayer" controls></audio>
         <br/>
-        <a id="downloadLink" class="download-btn" download="cloned-voice.mp3">
-          ⬇ Download MP3
-        </a>
+        <a id="downloadLink" class="download-btn" download="cloned-voice.mp3">⬇ Download MP3</a>
+
+        <!-- ✅ Voice ID Box -->
+        <div class="voice-id-box">
+          <div class="voice-id-label">🔑 Cloned Voice ID</div>
+          <div class="voice-id-row">
+            <div class="voice-id-value" id="voiceIdDisplay">—</div>
+            <button class="btn-copy" id="copyBtn" onclick="copyVoiceId()">Copy</button>
+          </div>
+        </div>
+
       </div>
     </div>
 
   </div>
 
-  <footer>
-    VoiceCraft uses Cartesia Sonic — voice cloning is for personal, creative use only.
-  </footer>
+  <footer>VoiceCraft uses Cartesia Sonic — voice cloning is for personal, creative use only.</footer>
 
   <script>
-    // ── State ──────────────────────────────────────────────
     let currentTab = 'upload';
     let mediaRecorder = null;
     let recordedChunks = [];
@@ -609,8 +509,8 @@
     let timerInterval = null;
     let elapsedSeconds = 0;
     let stream = null;
+    let currentVoiceId = null;
 
-    // ── Tabs ───────────────────────────────────────────────
     function switchTab(tab) {
       currentTab = tab;
       document.getElementById('uploadPanel').style.display  = tab === 'upload' ? 'block' : 'none';
@@ -619,7 +519,6 @@
       document.getElementById('tabRecord').classList.toggle('active', tab === 'record');
     }
 
-    // ── Upload ─────────────────────────────────────────────
     function handleFileSelect(input) {
       const file = input.files[0];
       if (file) {
@@ -629,13 +528,11 @@
       }
     }
 
-    // Drag-over styling
     const zone = document.getElementById('uploadZone');
     zone.addEventListener('dragover', e => { e.preventDefault(); zone.classList.add('drag-over'); });
     zone.addEventListener('dragleave', () => zone.classList.remove('drag-over'));
     zone.addEventListener('drop', e => {
-      e.preventDefault();
-      zone.classList.remove('drag-over');
+      e.preventDefault(); zone.classList.remove('drag-over');
       const file = e.dataTransfer.files[0];
       if (file) {
         document.getElementById('audioFile').files = e.dataTransfer.files;
@@ -643,7 +540,6 @@
       }
     });
 
-    // ── Recorder ───────────────────────────────────────────
     async function startRecording() {
       try {
         stream = await navigator.mediaDevices.getUserMedia({ audio: true });
@@ -655,7 +551,6 @@
       recordedChunks = [];
       recordedBlob = null;
 
-      // Try webm first, fallback to ogg
       const mimeType = MediaRecorder.isTypeSupported('audio/webm;codecs=opus')
         ? 'audio/webm;codecs=opus'
         : MediaRecorder.isTypeSupported('audio/ogg;codecs=opus')
@@ -667,16 +562,13 @@
       mediaRecorder.onstop = finalizeRecording;
       mediaRecorder.start(100);
 
-      // Timer
       elapsedSeconds = 0;
       updateTimerDisplay();
       timerInterval = setInterval(() => { elapsedSeconds++; updateTimerDisplay(); }, 1000);
 
-      // Waveform animation
       document.getElementById('waveform').classList.add('active');
       document.getElementById('recIndicator').innerHTML = '<span class="dot-pulse"></span> Recording…';
       document.getElementById('recIndicator').style.color = 'var(--danger)';
-
       document.getElementById('btnStart').disabled = true;
       document.getElementById('btnStop').disabled = false;
       document.getElementById('btnPlayback').disabled = true;
@@ -701,9 +593,7 @@
       document.getElementById('recIndicator').style.color = 'var(--success)';
     }
 
-    function playRecorded() {
-      document.getElementById('recordedAudio').play();
-    }
+    function playRecorded() { document.getElementById('recordedAudio').play(); }
 
     function updateTimerDisplay() {
       const m = String(Math.floor(elapsedSeconds / 60)).padStart(2, '0');
@@ -711,13 +601,11 @@
       document.getElementById('recTimer').textContent = `${m}:${s}`;
     }
 
-    // ── Char Count ─────────────────────────────────────────
     function updateCharCount() {
       const len = document.getElementById('textInput').value.length;
       document.getElementById('charCount').textContent = `${len} / 1000`;
     }
 
-    // ── Status Helpers ─────────────────────────────────────
     function showStatus(type, message) {
       const el = document.getElementById('status');
       el.className = type;
@@ -728,12 +616,20 @@
       }
     }
 
-    function hideStatus() {
-      document.getElementById('status').className = '';
-      document.getElementById('status').style.display = 'none';
+    // ✅ Copy Voice ID to clipboard
+    function copyVoiceId() {
+      if (!currentVoiceId) return;
+      navigator.clipboard.writeText(currentVoiceId).then(() => {
+        const btn = document.getElementById('copyBtn');
+        btn.textContent = '✓ Copied!';
+        btn.classList.add('copied');
+        setTimeout(() => {
+          btn.textContent = 'Copy';
+          btn.classList.remove('copied');
+        }, 2000);
+      });
     }
 
-    // ── Main: Clone Voice ──────────────────────────────────
     async function cloneVoice() {
       const text = document.getElementById('textInput').value.trim();
 
@@ -751,7 +647,6 @@
         audioFile = new File([recordedBlob], `recording.${ext}`, { type: recordedBlob.type });
       }
 
-      // Disable button, show loading
       const btn = document.getElementById('generateBtn');
       btn.disabled = true;
       btn.textContent = 'Processing…';
@@ -763,21 +658,30 @@
       formData.append('text', text);
 
       try {
-        const res = await fetch('/clone-voice', {
-          method: 'POST',
-          body: formData
-        });
-
+        const res = await fetch('/clone-voice', { method: 'POST', body: formData });
         const data = await res.json();
 
         if (data.audio_url) {
           showStatus('success', '🎉 Voice cloned successfully!');
+
+          // Set audio player
           const player = document.getElementById('outputPlayer');
           const dl = document.getElementById('downloadLink');
           player.src = data.audio_url + '?t=' + Date.now();
           dl.href = data.audio_url;
+
+          // ✅ Show Voice ID
+          currentVoiceId = data.voice_id;
+          document.getElementById('voiceIdDisplay').textContent = data.voice_id || 'Not available';
+
           document.getElementById('outputSection').style.display = 'block';
           player.play().catch(() => {});
+
+          // ✅ Also log to console
+          console.log('✅ Voice ID:', data.voice_id);
+          console.log('✅ Audio URL:', data.audio_url);
+          console.log('✅ Message:', data.message);
+
         } else {
           showStatus('error', '❌ Error: ' + (data.error || 'Unknown error'));
         }

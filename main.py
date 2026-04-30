@@ -12,7 +12,7 @@ OUTPUT_FOLDER = "output"
 os.makedirs(UPLOAD_FOLDER, exist_ok=True)
 os.makedirs(OUTPUT_FOLDER, exist_ok=True)
 
-CARTESIA_API_KEY = "PUT_YOUR_API_KEY_HERE"
+CARTESIA_API_KEY = "sk_car_h7PooTKEy6LnNyfwRSYTEj"  # 🔐 Replace with your new API key
 
 # No Content-Type here — requests sets it automatically for multipart
 BASE_HEADERS = {
@@ -139,7 +139,12 @@ async def clone_voice(file: UploadFile = File(...), text: str = Form(...)):
         )
         print("Voice cleaned up:", del_resp.status_code)
 
-        return {"audio_url": f"/output/{file_id}.mp3"}
+        # ✅ Return audio URL + voice_id in response
+        return {
+            "audio_url": f"/output/{file_id}.mp3",
+            "voice_id": voice_id,
+            "message": "Voice cloned and audio generated successfully!"
+        }
 
     except Exception as e:
         print("EXCEPTION:", str(e))
